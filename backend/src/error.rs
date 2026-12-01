@@ -17,6 +17,9 @@ pub enum AppError {
     #[error("Invalid request: {0}")]
     BadRequest(String),
 
+    #[error("Unsupported media type: {0}")]
+    UnsupportedMedia(String),
+
     #[error("Upstream rate limited: {0}")]
     RateLimited(String),
 
@@ -36,6 +39,11 @@ impl IntoResponse for AppError {
 
         let (status, code, public_message) = match &self {
             AppError::BadRequest(msg) => (StatusCode::BAD_REQUEST, "BAD_REQUEST", msg.clone()),
+            AppError::UnsupportedMedia(msg) => (
+                StatusCode::UNSUPPORTED_MEDIA_TYPE,
+                "UNSUPPORTED_MEDIA_TYPE",
+                msg.clone(),
+            ),
             AppError::RateLimited(_) => (
                 StatusCode::TOO_MANY_REQUESTS,
                 "RATE_LIMITED",

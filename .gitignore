@@ -7,12 +7,15 @@
 **/target/
 **/*.rs.bk
 
-# Node / Next.js (for upcoming frontend)
+# Node / Next.js
 **/node_modules/
 **/.next/
 **/out/
 
-# Local data & OS files
-data/
+# Local runtime data & security/rejection logs
+**/data/
+**/logs/
+
+# OS files
 .DS_Store
 Thumbs.db

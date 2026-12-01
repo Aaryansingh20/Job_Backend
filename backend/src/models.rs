@@ -1,23 +1,19 @@
-use serde::{Deserialize, Serialize};
+﻿use serde::{Deserialize, Serialize};
 
 pub const MAX_RESUME_CHARS: usize = 20_000;
 pub const MAX_JOB_DESC_CHARS: usize = 20_000;
 pub const MAX_MESSAGE_CHARS: usize = 4_000;
 pub const MAX_CHAT_MESSAGES: usize = 20;
+pub const MAX_UPLOAD_BYTES: usize = 8 * 1024 * 1024; // 8 MB hard limit
 
-#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum LlmProvider {
+    #[default]
     Gemini,
     Groq,
     Openrouter,
     Xai,
-}
-
-impl Default for LlmProvider {
-    fn default() -> Self {
-        Self::Gemini
-    }
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -61,4 +57,22 @@ pub struct TailorResponse {
     pub missing_skills: Vec<String>,
     pub tailored_resume: String,
     pub cover_letter: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct StoredDocument {
+    pub id: String,
+    pub filename: String,
+    pub detected_type: String,
+    pub extracted_text: String,
+    pub created_at: String,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct RejectedUploadLog {
+    pub timestamp: String,
+    pub filename: String,
+    pub detected_mime: String,
+    pub size_bytes: usize,
+    pub reason: String,
 }
